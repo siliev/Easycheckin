@@ -1,5 +1,7 @@
-import { type Booking, type InsertBooking, type Guest, type InsertGuest, type GuestDataSubmission } from "@shared/schema";
+import { type Booking, type InsertBooking, type Guest, type InsertGuest, type GuestDataSubmission, bookings, guests } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Booking methods
@@ -15,81 +17,62 @@ export interface IStorage {
   getAllGuests(): Promise<Guest[]>;
 }
 
-export class MemStorage implements IStorage {
-  private bookings: Map<string, Booking>;
-  private guests: Map<string, Guest>;
-
-  constructor() {
-    this.bookings = new Map();
-    this.guests = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async createBooking(insertBooking: InsertBooking): Promise<Booking> {
-    const id = randomUUID();
     const guestLinkToken = randomUUID();
-    const booking: Booking = { 
-      ...insertBooking, 
-      id, 
-      guestLinkToken, 
-      guestDataSubmitted: false,
-      createdAt: new Date()
-    };
-    this.bookings.set(id, booking);
+    const [booking] = await db
+      .insert(bookings)
+      .values({
+        ...insertBooking,
+        guestLinkToken,
+        guestDataSubmitted: false,
+      })
+      .returning();
     return booking;
   }
 
   async getBookings(): Promise<Booking[]> {
-    return Array.from(this.bookings.values()).sort((a, b) => 
-      new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
-    );
+    return await db.select().from(bookings).orderBy(bookings.createdAt);
   }
 
   async getBookingById(id: string): Promise<Booking | undefined> {
-    return this.bookings.get(id);
+    const [booking] = await db.select().from(bookings).where(eq(bookings.id, id));
+    return booking || undefined;
   }
 
   async getBookingByToken(token: string): Promise<Booking | undefined> {
-    return Array.from(this.bookings.values()).find(
-      (booking) => booking.guestLinkToken === token
-    );
+    const [booking] = await db.select().from(bookings).where(eq(bookings.guestLinkToken, token));
+    return booking || undefined;
   }
 
   async updateBookingGuestDataStatus(id: string, submitted: boolean): Promise<void> {
-    const booking = this.bookings.get(id);
-    if (booking) {
-      booking.guestDataSubmitted = submitted;
-      this.bookings.set(id, booking);
-    }
+    await db
+      .update(bookings)
+      .set({ guestDataSubmitted: submitted })
+      .where(eq(bookings.id, id));
   }
 
   async createGuests(insertGuests: InsertGuest[]): Promise<Guest[]> {
-    const guests: Guest[] = [];
-    for (const insertGuest of insertGuests) {
-      const id = randomUUID();
-      const guest: Guest = { 
-        ...insertGuest, 
-        id, 
-        createdAt: new Date(),
-        middleName: insertGuest.middleName || null,
-        citizenship: insertGuest.citizenship || null,
-        passportNumber: insertGuest.passportNumber || null,
-        countryOfBirth: insertGuest.countryOfBirth || null,
-      };
-      this.guests.set(id, guest);
-      guests.push(guest);
-    }
-    return guests;
+    const guestRecords = await db
+      .insert(guests)
+      .values(insertGuests.map(guest => ({
+        ...guest,
+        middleName: guest.middleName || null,
+        citizenship: guest.citizenship || null,
+        passportNumber: guest.passportNumber || null,
+        countryOfBirth: guest.countryOfBirth || null,
+      })))
+      .returning();
+    return guestRecords;
   }
 
   async getGuestsByBookingId(bookingId: string): Promise<Guest[]> {
-    return Array.from(this.guests.values()).filter(
-      (guest) => guest.bookingId === bookingId
-    );
+    return await db.select().from(guests).where(eq(guests.bookingId, bookingId));
   }
 
   async getAllGuests(): Promise<Guest[]> {
-    return Array.from(this.guests.values());
+    return await db.select().from(guests);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

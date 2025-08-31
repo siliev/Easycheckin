@@ -115,10 +115,10 @@ export default function Bookings() {
                       <td className="px-6 py-4">
                         <div className="flex flex-col">
                           <span className="text-sm">
-                            {format(new Date(booking.checkInDate), "MMM dd, yyyy")}
+                            {booking.checkInDate ? format(new Date(booking.checkInDate), "MMM dd, yyyy") : "N/A"}
                           </span>
                           <span className="text-xs text-muted-foreground">
-                            {format(new Date(booking.checkOutDate), "MMM dd, yyyy")}
+                            {booking.checkOutDate ? format(new Date(booking.checkOutDate), "MMM dd, yyyy") : "N/A"}
                           </span>
                         </div>
                       </td>

@@ -66,7 +66,7 @@ export default function GuestData() {
                         </h3>
                         <p className="text-sm text-muted-foreground">
                           {booking.mainGuestName} • {booking.guestCount} guests • 
-                          {format(new Date(booking.checkInDate), "MMM dd")} - {format(new Date(booking.checkOutDate), "MMM dd, yyyy")}
+                          {booking.checkInDate ? format(new Date(booking.checkInDate), "MMM dd") : "N/A"} - {booking.checkOutDate ? format(new Date(booking.checkOutDate), "MMM dd, yyyy") : "N/A"}
                         </p>
                       </div>
                       <Badge 
@@ -111,7 +111,7 @@ export default function GuestData() {
                             </td>
                             <td className="px-6 py-4">
                               <span className="text-sm" data-testid={`guest-birthdate-${guest.id}`}>
-                                {format(new Date(guest.birthDate), "MMM dd, yyyy")}
+                                {guest.birthDate ? format(new Date(guest.birthDate), "MMM dd, yyyy") : "N/A"}
                               </span>
                             </td>
                             <td className="px-6 py-4">
