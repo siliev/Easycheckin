@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(220, 15%, 98%);
+  --foreground: hsl(220, 15%, 15%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(220, 15%, 15%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(220, 15%, 15%);
+  --primary: hsl(217, 91%, 60%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(220, 15%, 95%);
+  --secondary-foreground: hsl(220, 15%, 25%);
+  --muted: hsl(220, 15%, 96%);
+  --muted-foreground: hsl(220, 15%, 45%);
+  --accent: hsl(217, 91%, 95%);
+  --accent-foreground: hsl(217, 91%, 35%);
+  --destructive: hsl(0, 85%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(220, 15%, 88%);
+  --input: hsl(220, 15%, 88%);
+  --ring: hsl(217, 91%, 60%);
+  --success: hsl(142, 76%, 36%);
+  --warning: hsl(38, 92%, 50%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --radius: 8px;
+}
+
+.dark {
+  --background: hsl(220, 15%, 8%);
+  --foreground: hsl(220, 15%, 85%);
+  --card: hsl(220, 15%, 12%);
+  --card-foreground: hsl(220, 15%, 85%);
+  --popover: hsl(220, 15%, 12%);
+  --popover-foreground: hsl(220, 15%, 85%);
+  --primary: hsl(217, 91%, 60%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(220, 15%, 15%);
+  --secondary-foreground: hsl(220, 15%, 75%);
+  --muted: hsl(220, 15%, 14%);
+  --muted-foreground: hsl(220, 15%, 55%);
+  --accent: hsl(217, 91%, 15%);
+  --accent-foreground: hsl(217, 91%, 65%);
+  --destructive: hsl(0, 85%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(220, 15%, 18%);
+  --input: hsl(220, 15%, 18%);
+  --ring: hsl(217, 91%, 60%);
+  --success: hsl(142, 76%, 36%);
+  --warning: hsl(38, 92%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
