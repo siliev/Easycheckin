@@ -66,7 +66,15 @@ export class MemStorage implements IStorage {
     const guests: Guest[] = [];
     for (const insertGuest of insertGuests) {
       const id = randomUUID();
-      const guest: Guest = { ...insertGuest, id, createdAt: new Date() };
+      const guest: Guest = { 
+        ...insertGuest, 
+        id, 
+        createdAt: new Date(),
+        middleName: insertGuest.middleName || null,
+        citizenship: insertGuest.citizenship || null,
+        passportNumber: insertGuest.passportNumber || null,
+        countryOfBirth: insertGuest.countryOfBirth || null,
+      };
       this.guests.set(id, guest);
       guests.push(guest);
     }

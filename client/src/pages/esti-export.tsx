@@ -7,21 +7,27 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Download } from "lucide-react";
 import { useState } from "react";
 import { format } from "date-fns";
+import type { Guest, Booking } from "@shared/schema";
 
 export default function EstiExport() {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [exportFormat, setExportFormat] = useState("");
 
-  const { data: stats } = useQuery({
+  const { data: stats } = useQuery<{
+    activeBookings: number;
+    completedForms: number;
+    pendingForms: number;
+    totalGuests: number;
+  }>({
     queryKey: ["/api/stats"],
   });
 
-  const { data: bookings } = useQuery({
+  const { data: bookings } = useQuery<Booking[]>({
     queryKey: ["/api/bookings"],
   });
 
-  const { data: guests } = useQuery({
+  const { data: guests } = useQuery<Guest[]>({
     queryKey: ["/api/guests"],
   });
 

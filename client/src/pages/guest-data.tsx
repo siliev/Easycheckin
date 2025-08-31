@@ -4,13 +4,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Eye } from "lucide-react";
 import { format } from "date-fns";
+import type { Guest, Booking } from "@shared/schema";
 
 export default function GuestData() {
-  const { data: guests, isLoading } = useQuery({
+  const { data: guests, isLoading } = useQuery<Guest[]>({
     queryKey: ["/api/guests"],
   });
 
-  const { data: bookings } = useQuery({
+  const { data: bookings } = useQuery<Booking[]>({
     queryKey: ["/api/bookings"],
   });
 
@@ -21,7 +22,7 @@ export default function GuestData() {
     }
     acc[guest.bookingId].push(guest);
     return acc;
-  }, {} as Record<string, typeof guests>) || {};
+  }, {} as Record<string, Guest[]>) || {};
 
   return (
     <div className="flex flex-col">

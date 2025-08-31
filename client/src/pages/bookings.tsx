@@ -6,11 +6,12 @@ import { Plus, Eye, Link2, Edit } from "lucide-react";
 import AddBookingModal from "@/components/add-booking-modal";
 import { useState } from "react";
 import { format } from "date-fns";
+import type { Booking } from "@shared/schema";
 
 export default function Bookings() {
   const [showAddBooking, setShowAddBooking] = useState(false);
 
-  const { data: bookings, isLoading } = useQuery({
+  const { data: bookings, isLoading } = useQuery<Booking[]>({
     queryKey: ["/api/bookings"],
   });
 

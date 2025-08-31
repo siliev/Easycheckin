@@ -10,6 +10,7 @@ import { Phone, Globe, IdCard, Tag, Check } from "lucide-react";
 import { useState } from "react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import type { Booking } from "@shared/schema";
 
 type WizardStep = "contact" | "nationality" | "details" | "success";
 
@@ -33,7 +34,7 @@ export default function GuestForm() {
     }>
   });
 
-  const { data: booking, isLoading } = useQuery({
+  const { data: booking, isLoading } = useQuery<Booking>({
     queryKey: ["/api/guest-form", token],
     enabled: !!token,
   });

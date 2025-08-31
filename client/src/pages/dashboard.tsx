@@ -6,15 +6,21 @@ import { Calendar, Users, Clock, Plus, Eye, Link2, Edit } from "lucide-react";
 import AddBookingModal from "@/components/add-booking-modal";
 import { useState } from "react";
 import { format } from "date-fns";
+import type { Booking } from "@shared/schema";
 
 export default function Dashboard() {
   const [showAddBooking, setShowAddBooking] = useState(false);
 
-  const { data: stats, isLoading: statsLoading } = useQuery({
+  const { data: stats, isLoading: statsLoading } = useQuery<{
+    activeBookings: number;
+    completedForms: number;
+    pendingForms: number;
+    totalGuests: number;
+  }>({
     queryKey: ["/api/stats"],
   });
 
-  const { data: bookings, isLoading: bookingsLoading } = useQuery({
+  const { data: bookings, isLoading: bookingsLoading } = useQuery<Booking[]>({
     queryKey: ["/api/bookings"],
   });
 
